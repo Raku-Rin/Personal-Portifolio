@@ -96,13 +96,6 @@
       1967
     ]
   },
-  "portrait": {
-    "model": "media/reference/simon-hathaway.glb",
-    "poster": "media/reference/simon-poster.webp",
-    "implementation": "portrait.js",
-    "source": "https://studiodialect.com/",
-    "note": "Studio Dialect Simon Hathaway reference model, locally copied for requested recreation. Original ownership retained; replace before personal publication."
-  },
   "projects": [
     {
       "key": "tms",

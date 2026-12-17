@@ -25,7 +25,6 @@ body.menu-open .navigation__background{background:#242424!important}body.menu-op
 .glitch-transition img{width:100%;height:100%;object-fit:cover}.home-body__capability-item{cursor:pointer}
 .home-body__capability-item .label{transition:transform .3s}
 .logo-rail__scroll{animation:logo-drift 38s linear infinite;width:max-content}.logo-rail:hover .logo-rail__scroll{animation-play-state:paused}@keyframes logo-drift{to{transform:translateX(-50%)}}
-#portrait-scene{pointer-events:auto;touch-action:pan-y}#portrait{width:100%;height:100%;display:block;opacity:.3}#portrait-fallback{width:100%;height:100%;object-fit:contain;opacity:.3}#portrait-reset{font-size:24px;background:none;color:#242424;padding:6px 20px}
 #pointer-cross{position:fixed;inset:0;z-index:10002;pointer-events:none;--px:50%;--py:50%;opacity:.5;background:linear-gradient(#747474,#747474) var(--px) 0/1px 100% no-repeat,linear-gradient(#747474,#747474) 0 var(--py)/100% 1px no-repeat}
 #pointer-cross:after{content:'';position:absolute;width:25px;height:25px;left:var(--px);top:var(--py);transform:translate(-50%,-50%);background:linear-gradient(#242424,#242424) center/1px 100% no-repeat,linear-gradient(#242424,#242424) center/100% 1px no-repeat}
 #transition-grid{position:fixed;inset:0;width:100%;height:100%;z-index:10004;pointer-events:none;display:none;image-rendering:pixelated}
@@ -35,13 +34,10 @@ body.menu-open .navigation__background{background:#242424!important}body.menu-op
 @media(max-width:768px){html{scrollbar-gutter:auto}.navigation__background{height:var(--nav-h,8.122vw)}.navigation__logo{left:4.0609vw}#pointer-cross{display:none}.project-spiral{height:100svh!important}#spiral-poster{width:75vw;left:12.5vw;top:44vh;height:45vh}#image-preview{width:100vw;height:90dvh}#image-preview img{padding:45px 12px}.gallery-grid{grid-template-columns:1fr;gap:50px}.reference-gallery{padding:80px 4vw}.reference-gallery h1{font-size:17vw}.cookie-banner{z-index:10003}}
 @media(prefers-reduced-motion:reduce){.logo-rail__scroll{animation:none}html{scroll-behavior:auto}}body.reduced-motion .logo-rail__scroll{animation:none}
 
-#portrait-reset svg{filter:none}
 
 .pixelated-image-reveal__content.local-image-reveal{opacity:1;clip-path:inset(0);mask-image:none}
 .credits-content{max-width:900px;padding:100px 5vw;font-size:18px;line-height:1.6}.credits-content h1{font-size:clamp(42px,8vw,100px);line-height:1;margin:30px 0}.credits-content a{text-decoration:underline}
 
-#portrait-fallback{position:absolute;inset:0;object-fit:cover}
-#portrait-fallback{transform:none!important;left:0!important;top:0!important}
 
 /* Keep capability spacer transparent: it extends under the separate CAPABILITIES label. */
 .home-body__capability-item{cursor:default;background:transparent}.home-body__capability-item .label{transition:none;transform:none}
@@ -76,3 +72,25 @@ body.menu-open .navigation__logo{color:#d2d2d2}
 
 /* Keep the text wordmark on hover; the reference SVG belongs to the old brand. */
 .navigation__logo a.portfolio-wordmark.custom_cursor__current-link{background-image:none!important;background-color:#dfff00!important;color:#242424!important}
+
+/* Rin wordmark and interactive footer */
+.rin-loader { display:block; font:780 clamp(74px,8vw,180px)/1 Geist,sans-serif; text-transform:none; letter-spacing:-.09em; margin:0 0 .1em -.055em; }
+.rin-loader span { color:#dfff00; }
+@media (prefers-reduced-motion:no-preference) {
+ .rin-loader { animation:rin-open .5s steps(5) both; }
+ @keyframes rin-open { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+}
+.footer__giant-head { perspective:80vw; }
+.rin-monogram {
+ position:absolute; inset:auto 0 -5vw; text-align:center;
+ font:850 49vw/.9 Geist,sans-serif; letter-spacing:0;
+ color:transparent; -webkit-text-stroke:1px #24242470;
+ background:repeating-linear-gradient(to bottom,#24242460 0 1px, transparent 1px 4px);
+ background-clip:text; user-select:none; transition:transform .5s ease-out;
+}
+.footer__giant-head-text span { font:500 1.8em/1 Geist; }
+.footer__giant-head-text:hover { text-decoration:underline; }
+@media(max-width:768px) {
+ .rin-monogram { font-size:110vw; bottom:-10vw; }
+ .footer__giant-head-text { top:4vw; width:max-content; }
+}

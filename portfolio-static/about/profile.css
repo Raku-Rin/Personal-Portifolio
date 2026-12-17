@@ -1,0 +1,85 @@
+.profile-page, .profile {
+  --BG: #d2d2d2;
+  --Content: #242424;
+  background: var(--BG);
+  color: var(--Content);
+}
+.profile {
+  padding: 0 2.5vw;
+  border-bottom: 1px solid;
+}
+.profile-intro {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0,1fr));
+  column-gap: 2vw;
+  padding: 8vw 0 6vw;
+}
+.profile-copy { grid-column: 2 / 7; align-self: center; }
+.profile-label {
+  font: 650 clamp(11px, .82vw, 18px)/1.3 'Geist Mono', monospace;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+}
+.profile-name {
+  position: relative;
+  margin: 2.6vw 0 1.1vw -.055em;
+  font: 720 18vw/.85 Geist, sans-serif;
+  letter-spacing: -.085em;
+}
+.profile-role {
+  font: 600 clamp(21px, 2.1vw, 48px)/1.1 Geist, sans-serif;
+  letter-spacing: -.055em;
+}
+.profile-bio, .profile-examples p {
+  font: 500 clamp(16px, 1.28vw, 30px)/1.32 Geist, sans-serif;
+  letter-spacing: -.035em;
+  max-width: 38ch;
+  margin: 1.65em 0 1.25em;
+}
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  border-bottom: 1px solid;
+  padding: .55em 0;
+}
+.profile-link span, .profile-photo figcaption span:last-child { font: 500 1.6em/1 Geist; }
+.profile-photo { grid-column: 8 / 13; position: relative; margin: 0; }
+.profile-photo img { width: 100%; height: auto; display: block; }
+.profile-photo figcaption { display: flex; justify-content: space-between; align-items: center; margin-top: .65em; }
+.profile-practice {
+  border-block: 1px solid;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vw;
+  padding: 4.5vw 0;
+}
+.profile-practice h2, .profile-all {
+  font: 700 4.8vw/.95 Geist, sans-serif;
+  letter-spacing: -.07em;
+  text-transform: uppercase;
+}
+.profile-examples { padding-right: 8vw; }
+.profile-examples section + section { border-top: 1px solid #999; padding-top: 3vw; margin-top: 3vw; }
+.profile-examples h3 { font: 600 clamp(23px, 2.2vw, 48px)/1.1 Geist, sans-serif; letter-spacing: -.05em; }
+.profile-examples p { max-width: 46ch; margin: .8em 0; }
+.profile-all { display: flex; justify-content: space-between; align-items: center; padding: .9em 0; }
+.profile a:is(:hover,:focus-visible) { background: #dfff00; color: #242424; }
+@media (max-width: 1000px) {
+  .profile-copy { grid-column-start: 1; }
+  .profile-photo { grid-column-start: 7; align-self: center; }
+  .profile-examples { padding: 0; }
+}
+@media (max-width: 768px) {
+  .profile { padding: 0 4.1vw; }
+  .profile-intro, .profile-practice { display: block; padding: 12vw 0; }
+  .profile-intro { padding-top: max(82px, 20vw); }
+  .profile-name { font-size: 35vw; margin-block: 6vw 3vw; }
+  .profile-role { font-size: 6.2vw; }
+  .profile-bio { font-size: clamp(17px, 4.55vw, 23px); margin: 1.3em 0 .85em; }
+  .profile-photo { margin-top: 9vw; }
+  .profile-practice h2, .profile-all { font-size: 10vw; }
+  .profile-practice h2 { margin-bottom: 10vw; }
+  .profile-examples section + section { padding-top: 7vw; margin-top: 7vw; }
+  .profile-link { min-height: 44px; }
+}
