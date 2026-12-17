@@ -73,15 +73,16 @@ $$('a[href]').forEach(a=>a.addEventListener('click',async e=>{const href=a.getAt
  if(href.startsWith('#')){const target=$(href);if(!target)return;e.preventDefault();if(menuOpen)await setMenu(false);history.pushState(null,'',href);window.scrollTo({top:target.getBoundingClientRect().top+scrollY-36,behavior:reduced?'instant':'smooth'});return}
  if(href==='./'||href.startsWith('./#')||href.startsWith('projects/')||href==='easter-egg/'||href==='about/'||href==='credits.html'){e.preventDefault();const destination=new URL(href,document.baseURI).href;await wipe(()=>{location.href=destination})}
 }));
-const monogram=$('.rin-monogram');
-if(monogram&&!reduced&&matchMedia('(pointer:fine)').matches){
- const footer=$('footer');
- footer.addEventListener('pointermove',event=>{
-  const rect=footer.getBoundingClientRect();
-  const x=(event.clientX-rect.left)/rect.width-.5,y=(event.clientY-rect.top)/rect.height-.5;
-  monogram.style.transform=`rotateX(${-y*24}deg) rotateY(${x*44}deg)`;
- });
- footer.addEventListener('pointerleave',()=>monogram.style.removeProperty('transform'));
+const portrait=$('#portrait-scene');
+if(portrait){
+ const observer=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   observer.disconnect();
+   import('./portrait.js?v=20261025-final');
+  }
+ },{rootMargin:'700px'});
+ observer.observe(portrait);
+ $('#portrait-reset')?.addEventListener('click',()=>portrait.dispatchEvent(new Event('portrait-reset')));
 }
 
 async function boot(){
